@@ -1,59 +1,139 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎬 StreamFlix Lite
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Catálogo de series tipo Netflix construido con **Laravel 12 + Bootstrap 5** y la
+**API pública de TVMaze**. Proyecto final de la Unidad 5 — integra IDE, generador
+de interfaz (Blade + Bootstrap), framework (Laravel), API externa (TVMaze),
+pruebas unitarias (PHPUnit) y perfilado de rendimiento (Laravel Debugbar + caché).
 
-## About Laravel
+> **Equipo:** Andrey Sandoval
+> **Repositorio:** <https://github.com/RodolfoHubster/StreamFlix>
+> **API:** <https://www.tvmaze.com/api>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Funcionalidades
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Módulo                 | Descripción                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| 🔐 **Autenticación**   | Registro, login y logout con sesión en BD                                     |
+| 📺 **Catálogo**        | Series populares paginadas, ordenadas por rating, datos en vivo desde TVMaze  |
+| 🔍 **Búsqueda**        | Buscador integrado al navbar con resultados paginados                         |
+| 🎞️ **Detalle de serie**| Sinopsis, reparto, lista de episodios, géneros, network, rating              |
+| ⭐ **Favoritos**       | Módulo propio con BD. Cada usuario logueado guarda y borra sus series         |
+| ⚡ **Caché**            | `Cache::remember()` sobre las llamadas a TVMaze (TTL: 1 hora)                 |
+| 🛠️ **Debugbar**        | Panel inferior con SQL, tiempos, vistas y peticiones HTTP                     |
+| ⏱️ **Benchmark**       | Comando Artisan que mide rendimiento con/sin caché                           |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🚀 Instalación
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+# 1. Clonar
+git clone https://github.com/RodolfoHubster/StreamFlix.git
+cd StreamFlix
 
-## Laravel Sponsors
+# 2. Dependencias
+composer install
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# 3. Configurar entorno
+cp .env.example .env
+php artisan key:generate
 
-### Premium Partners
+# 4. Base de datos (SQLite por defecto)
+type nul > database\database.sqlite     # PowerShell: New-Item database/database.sqlite
+php artisan migrate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 5. Levantar servidor
+php artisan serve
+```
 
-## Contributing
+Abrir <http://127.0.0.1:8000>
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 🧪 Pruebas (PHPUnit)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**34 pruebas, 78 assertions** — supera el mínimo de 18 exigido.
 
-## Security Vulnerabilities
+```bash
+php artisan test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Suite                                  | Pruebas | Http::fake() |
+| -------------------------------------- | :-----: | :----------: |
+| `Tests\Unit\TVMazeServiceTest`         |   9     |     ✅ 9     |
+| `Tests\Unit\FavoriteModelTest`         |   4     |              |
+| `Tests\Feature\AuthTest`               |   7     |              |
+| `Tests\Feature\FavoriteTest`           |   7     |     ✅ 2     |
+| `Tests\Feature\ShowControllerTest`     |   5     |     ✅ 4     |
+| `Tests\Unit\ExampleTest`               |   1     |              |
+| `Tests\Feature\ExampleTest`            |   1     |              |
+| **TOTAL**                              | **34**  |   **15**     |
 
-## License
+Se cumple ampliamente el requisito de **mínimo 2 pruebas con `Http::fake()`**.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## ⚡ Análisis de rendimiento
+
+Comando incluido:
+
+```bash
+php artisan tvmaze:benchmark --iterations=5
+```
+
+Resultado registrado durante el desarrollo:
+
+| Métrica       | Sin caché   | Con caché | Mejora                  |
+| ------------- | ----------- | --------- | ----------------------- |
+| Promedio (ms) | 1 843.45    | 5.39      | **99.7 % (×342)**       |
+| Mínimo (ms)   | 1 423.52    | 2.24      | —                       |
+| Máximo (ms)   | 2 531.41    | 9.54      | —                       |
+
+> **Optimización aplicada:** `Cache::remember()` en `App\Services\TVMazeService`
+> para `search`, `getShow` y `getPopular` con TTL de 3600 s.
+
+**Laravel Debugbar** está activo cuando `APP_DEBUG=true`. Muestra:
+SQL ejecutado, vistas renderizadas, tiempos por sección y peticiones HTTP a TVMaze.
+
+---
+
+## 📁 Estructura
+
+```
+app/
+├── Console/Commands/
+│   └── BenchmarkTVMaze.php          ← Comando de medición
+├── Http/Controllers/
+│   ├── Auth/
+│   │   ├── LoginController.php
+│   │   └── RegisterController.php
+│   ├── ShowController.php           ← Catálogo / búsqueda / detalle
+│   └── FavoriteController.php       ← CRUD de favoritos
+├── Models/
+│   ├── User.php                     ← Relación hasMany favorites
+│   └── Favorite.php
+└── Services/
+    └── TVMazeService.php            ← Cliente HTTP con caché
+
+resources/views/
+├── auth/{login,register}.blade.php
+├── shows/{index,search,show,_card}.blade.php
+├── favorites/index.blade.php
+└── layouts/app.blade.php            ← Navbar + flash + footer
+
+routes/web.php                       ← Rutas públicas + auth + favoritos
+database/migrations/                 ← users + favorites
+tests/{Unit,Feature}/                ← 34 pruebas
+```
+
+---
+
+## 🧱 Stack
+
+- **PHP** 8.2 · **Laravel** 12 · **PHPUnit** 11
+- **Bootstrap** 5.3.3 + **Bootstrap Icons** 1.11.3
+- **SQLite** (driver por defecto)
+- **Composer:** `guzzlehttp/guzzle`, `barryvdh/laravel-debugbar`, `laravel/pint`
+- **API:** TVMaze (sin autenticación, REST puro)
